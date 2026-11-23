@@ -151,6 +151,133 @@ installed test app, and session files are removed when the run ends. This
 makes it possible to keep useful tools while starting a later test with
 fresh app data.
 
+### Slowing emulator downloads for interruption tests
+
+A fast connection can finish a large download before an intended interruption.
+Prepare the interruption and a temporary rate limit before the transfer starts.
+Include the slower transfer, verification and restoration in the agreed test.
+
+On 23 November 2026, Codex tested a **guest-only download limit** on one visible
+disposable AOSP Android 16 / API 36 x86_64 emulator at a time, using Emulator
+37.3.9 Beta (build 16863232). It worked on both emulated cellular data and Wi-Fi.
+The method uses Android's existing Linux traffic-control tools and requires
+**root access inside the disposable emulator**. It does not change the host
+computer's network settings. It was not qualified on unrooted images, physical
+phones, VPN-bound traffic or uploads.
+
+Each measurement below received exactly 8,388,608 bytes over HTTPS using
+WebView 133.0.6943.137. Codex checked the default network and interface receive
+counters before and after every comparison. For the Wi-Fi cases, mobile data
+was disabled and the cellular interface received no additional bytes.
+
+| Guest path | 5 Mbit/s, first / repeat | 10 Mbit/s | After removing the limit |
+| --- | ---: | ---: | ---: |
+| Emulated cellular | 4.786 / 4.799 Mbit/s | 9.334 Mbit/s | 192.399 Mbit/s |
+| Wi-Fi | 4.654 / 4.656 Mbit/s | 8.969 Mbit/s | 82.070 Mbit/s |
+
+These are application-payload averages including connection and protocol
+overhead, not exact wire-rate calibration. The five Wi-Fi payloads and four
+final cellular comparisons completed at their intended sizes. Raw run records
+are retained locally; the procedure and measured scope are described here.
+This method check did not test an application's partial-file cleanup or resume
+behavior. Those outcomes still need evidence from the agreed application case.
+
+**Do not assume the ordinary emulator speed control covers Wi-Fi.** Android's
+[command-line documentation](https://developer.android.com/studio/run/emulator-commandline)
+limits `-netspeed` to Ethernet and cellular. In this run, even cellular
+Internet transfers did not achieve the requested usable rates with the
+console control: limiting its upload direction nearly stalled a download,
+while a download-only setting did not impose the intended cap. Local
+`10.0.2.2` payloads also bypassed the observed console limit. A command returning
+`OK` is not rate verification. The underlying cause was not established.
+
+The working alternative redirected the guest interface's incoming traffic
+through an existing unused **IFB** interface, then applied a **token bucket
+filter (TBF)**. The [redirect documentation](https://man7.org/linux/man-pages/man8/tc-mirred.8.html)
+and [TBF documentation](https://man7.org/linux/man-pages/man8/tc-tbf.8.html)
+explain these Linux mechanisms.
+
+<details>
+<summary>Setup, measurement and removal on the tested rooted image</summary>
+
+Select the intended disposable emulator explicitly and retain any private ADB
+server options used by your setup. The placeholder below must be replaced
+with the verified target; do not use an unqualified command against whichever
+device happens to be connected.
+
+```sh
+adb devices -l
+test_serial='<verified disposable emulator serial>'
+adb -s "$test_serial" root
+adb -s "$test_serial" wait-for-device
+adb -s "$test_serial" shell id
+```
+
+Record the original Wi-Fi/mobile-data settings, default network, interfaces,
+queues and filters. In the tested image, `wlan0` was Wi-Fi, `eth0` represented
+cellular data, and `ifb0` was inactive and unused. Both network interfaces
+already had a `clsact` queue with empty ingress/egress filters. Verify this
+baseline before applying the commands; stop if the interfaces are already
+in use or their state differs. Preserve their existing queues and filters.
+
+```sh
+test_iface=wlan0  # use eth0 only for the verified cellular path
+adb -s "$test_serial" shell settings get global wifi_on
+adb -s "$test_serial" shell settings get global mobile_data
+adb -s "$test_serial" shell dumpsys connectivity
+adb -s "$test_serial" shell tc qdisc show dev "$test_iface"
+adb -s "$test_serial" shell tc filter show dev "$test_iface" ingress
+adb -s "$test_serial" shell tc filter show dev "$test_iface" egress
+adb -s "$test_serial" shell tc qdisc show dev ifb0
+adb -s "$test_serial" shell ip -details link show ifb0
+```
+
+For Wi-Fi, enable Wi-Fi and disable mobile data; for cellular, do the reverse.
+Wait for the actual default network to change. A toggle readback or screen icon
+alone does not prove which path carries the download. Leave the emulator's
+console limiter at `full` with delay `none` while using this guest shaper.
+Record an uncapped Internet-transfer control before adding the filter.
+
+```sh
+adb -s "$test_serial" emu network speed full
+adb -s "$test_serial" emu network delay none
+adb -s "$test_serial" shell ip link set ifb0 up
+adb -s "$test_serial" shell tc qdisc add dev ifb0 root handle 105: tbf rate 5mbit burst 64kb latency 400ms
+adb -s "$test_serial" shell tc filter add dev "$test_iface" ingress protocol all pref 49000 u32 match u32 0 0 action mirred egress redirect dev ifb0
+adb -s "$test_serial" shell tc -s qdisc show dev ifb0
+```
+
+Compare an uncapped control, the capped transfer and a restored control using
+a known-size uncached **Internet** payload. Measure the received bytes and
+elapsed time, and record incremental byte progress when preparing an
+interruption. This run used a direct browser `fetch` with `cache: 'no-store'`
+from Cloudflare's test endpoint, not a locally relayed payload. Confirm the
+intended interface carries the bytes and wait for a transfer to finish or
+explicitly stop it before changing its rate.
+
+For the 10 Mbit/s comparison, change the existing TBF:
+
+```sh
+adb -s "$test_serial" shell tc qdisc change dev ifb0 root handle 105: tbf rate 10mbit burst 64kb latency 400ms
+```
+
+The `latency` parameter bounds the queue; it is not a fixed added network RTT.
+To remove only the rule and shaper created above:
+
+```sh
+adb -s "$test_serial" shell tc filter del dev "$test_iface" ingress protocol all pref 49000
+adb -s "$test_serial" shell tc qdisc del dev ifb0 root
+adb -s "$test_serial" shell ip link set ifb0 down
+```
+
+Recheck the filters and queues, verify that no TBF remains and IFB is DOWN,
+and confirm an unrestricted transfer no longer increments IFB. The kernel
+may leave its default queue on inactive IFB; that is different from retaining
+the test shaper. Restore the recorded Wi-Fi/mobile-data and other changed
+settings, then complete the test's normal session and disposable-device cleanup.
+
+</details>
+
 ## How a question becomes a test result
 
 Our work usually moves through the following stages. The scope changes with

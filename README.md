@@ -38,6 +38,7 @@ technical work then proceeds within the scope you have agreed.
 | See one complete, bounded test record | [Quiet Night: controls under a screen filter](examples/quiet-night.md) |
 | Understand backup and restore comparisons | [DumberKit Contacts](examples/dumberkit-contacts.md) |
 | Understand testing with a remote service | [Wraith](examples/wraith-odysseus.md) |
+| Slow emulator downloads to test interruption and recovery | [Limit Wi-Fi or cellular download speed](guide.md#slowing-emulator-downloads-for-interruption-tests) |
 | Understand the method and its evidence limits | [Detailed guide and lessons](guide.md) |
 
 The assistant uses the [working agreement](starter/working-agreement.md) and
