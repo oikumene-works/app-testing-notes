@@ -278,6 +278,33 @@ settings, then complete the test's normal session and disposable-device cleanup.
 
 </details>
 
+#### Recheck the limit after Wi-Fi reconnects
+
+On 25 November 2026, Codex measured an Essential Moments model download at
+4.806 Mbit/s with the guest Wi-Fi limit set to 5 Mbit/s. With mobile data
+off, turning Wi-Fi off and back on removed the `wlan0` rule that sent incoming
+traffic to `ifb0`. The rate limit on `ifb0` still showed 5 Mbit/s. The person
+following the test noticed the download had sped up. After reconnection, a
+partial model file grew at about 289 Mbit/s over 5.31 seconds. The app
+recovered automatically and finished before the planned process interruption.
+
+Before a second interruption on the same download, check the active interface
+and its ingress rule after connectivity returns. If the rule disappeared and
+the limit is still needed, restore the test's redirect on the verified path.
+Take two timestamped samples while the app transfers data. Check that the IFB
+byte counter grows with the transfer. Use the change in file size over that
+interval to verify the capped rate, and compare the latest size with the
+expected total to confirm that the download is still incomplete.
+If the download has finished, record which interruption actually happened.
+
+In a separately approved download, Codex verified the cap again and ran
+`am force-stop` while the file was incomplete. Android immediately started a
+new process for WorkManager, and the partial file grew before the app was
+manually reopened. For a process-recovery test, record when the old process
+exits, when its replacement starts, and when bytes resume relative to reopening
+the app. The completed files matched the sizes and checksums in the manifest.
+[Essential Moments test report (Markdown)](https://gitlab.com/-/project/36528/uploads/6d9f06c1a5a954e94fdaad9fb4c1e2c0/Essential-Moments-1.0.0-focused-retest-report-2026-11-25.md).
+
 ## How a question becomes a test result
 
 Our work usually moves through the following stages. The scope changes with
