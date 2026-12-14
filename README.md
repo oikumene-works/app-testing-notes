@@ -71,6 +71,20 @@ Conclude with what the evidence establishes about the original task.
 For example, a screen recording can show which words appeared. To describe
 what a reader understood, include the reader's own account.
 
+### Help the developer locate a finding
+
+Describe the effect and how to reproduce it first. When a code reference
+helps narrow the search, link to the relevant lines in the tested revision.
+Say what the code explains and how certain you are. Leave the fix to the
+developer and avoid assumptions about their experience or the effort involved.
+
+In [another Offline Voice Input 0.2.3 test](https://github.com/notune/android_transcribe_app/issues/141),
+Codex started dictation in one field and moved focus to a second field
+while the app was processing the recording. The text appeared in the second
+field. The [delivery code](https://github.com/notune/android_transcribe_app/blob/7abe07a2125733d008a21eb5a039e8204d3c6572/app/src/main/java/dev/notune/transcribe/RustInputMethodService.java#L554-L568)
+gets the current input connection when the text is ready. That timing fits
+the observation. Both fields were in the same form.
+
 ## Reuse and license
 
 Except where otherwise identified, the original documentation and text
