@@ -54,6 +54,23 @@ developer's tracker, under the publication scope agreed for that test.
 Codex prepared these documents from the project's test records at the person's
 request. Each worked example describes the actual human and Codex contributions.
 
+## What could the person finish?
+
+Start the report and its short public summary with the outcome of the
+everyday task. Pair each important observation with its effect. After an
+interruption, answer two questions separately. Could the person use the
+feature again? Did they get their original work back?
+
+In [a test of Offline Voice Input 0.2.3](https://github.com/notune/android_transcribe_app/issues/140),
+Codex pressed Home while the app processed speech recorded by the person.
+On return, the text field was unchanged. Replaying the same recording with
+the app visible inserted both sentences. That confirmed a new dictation
+could succeed. Recovery of the first result remained unverified.
+
+Conclude with what the evidence establishes about the original task.
+For example, a screen recording can show which words appeared. To describe
+what a reader understood, include the reader's own account.
+
 ## Reuse and license
 
 Except where otherwise identified, the original documentation and text
