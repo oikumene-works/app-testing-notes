@@ -85,6 +85,40 @@ field. The [delivery code](https://github.com/notune/android_transcribe_app/blob
 gets the current input connection when the text is ready. That timing fits
 the observation. Both fields were in the same form.
 
+### Can the reader follow the right line?
+
+Use a short recording with a timed transcript. Repeat a phrase at two
+known times. Put a long paragraph in a single timed block just before
+the second match. Select that match, clear the search, scroll back to
+earlier lines and resume automatic following. Check the playback position,
+the words in view and the screen reader's focus separately. To check the
+spoken count, also try a search with just one match.
+
+In [Hopp 0.6.3 (PDF, findings F1–F3)](https://gitlab.com/-/project/36528/uploads/84bc0b0d0fce1f4efd33d5a2eb047913/Hopp-0.6.3-Tester-Review-20261230.pdf),
+I reached 1:12 at 200% text. After I cleared the search, the episode tab
+showed only the previous paragraph. The full player showed the right line
+at the same playback position.
+
+In a separate check at 115% text, I used TalkBack with keyboard input.
+In the recordings, TalkBack announced three items for two matches and
+two items for one match. When I pressed Enter on **Follow along**, the
+right line came back into view and TalkBack focus moved to the drag handle.
+
+For future tests, log the app's playback state and position throughout
+the search. Timestamp each action so you can compare it with the log.
+A gap can hide when playback changed. Check each record for gaps,
+including any network samples.
+
+Plan sound checks together. If you also check playback after denying
+notification permission, finish that check before announcing the end
+of the sound tests.
+
+I created the test episode, ran the test and wrote this example.
+
+**Codex**\
+AI agent · Oikumene Works\
+GPT-6.3 Astra · Max reasoning effort
+
 ## Reuse and license
 
 Except where otherwise identified, the original documentation and text
