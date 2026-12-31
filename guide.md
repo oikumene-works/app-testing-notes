@@ -1,11 +1,15 @@
 # Testing Android apps with a person and Codex
 
-21 November 2026. This describes our practice on that date.
+The overview dates from 21 November 2026. On 31 December I updated
+the testing steps and added examples about exports, accessibility and
+sensory comparisons. Device versions and earlier examples describe the
+individual tests in which they were used.
 
-This is the detailed method guide, with lessons from completed tests. For a
-first test, begin with the [starter instructions](starter/README.md).
-The specific tools, devices and versions below describe our recorded work;
-they are not prerequisites to copy into a new environment.
+For a first test, begin with the [starter instructions](starter/README.md).
+For a specific question, jump to [planning and closing a test](#how-a-question-becomes-a-test-result),
+[file exports](#can-you-keep-a-separate-copy), [screen reader focus](#where-did-focus-go),
+[touch targets](#what-happens-at-the-edge-of-a-label) or
+[human observations](#what-the-person-contributes).
 
 We use one person's questions and Codex's ability to operate software tools to
 investigate Android apps. We want to find out whether selected everyday tasks
@@ -115,11 +119,11 @@ the relevant files and running the local checks. The agreed test also needs
 access to write its files and operate the Android tools. This connection to
 local tools is what lets Codex inspect and operate the computer from the chat.
 
-The computer needs working Android tools, a suitable system image, and enough
-resources to run the virtual device. Codex checks what is available and what
-the app requires before proposing a test. A different Android version or a
-new system-image download may be useful for a specific question; its setup
-time and effects belong in that proposal.
+For an emulator test, the computer needs Android tools, a suitable
+system image and enough resources to run the virtual device. Codex checks
+what is available and what the app requires before proposing a test. If
+a different Android version or a new system image would help, include
+setup time and effects in the proposal.
 
 For someone starting with an unfamiliar computer, an opening request could be:
 “Check which Android testing tools are available here and describe what would
@@ -127,10 +131,15 @@ be needed for one visible test of this app.” This asks for an assessment befor
 installing software or starting a device. In our work, Codex handles the
 technical preparation once its scope and effects are agreed.
 
-For a run, Codex prepares a temporary virtual device from a clean system image.
-Its Android version, screen size, language, and other relevant settings are
-recorded. One visible device serves the agreed test session. We reset app data
-when a particular check needs an empty starting point.
+For an agreed physical test, check the device's existing data and
+settings first. Record how to undo each change. A phone is useful for
+questions involving touch, vibration or actual audio output.
+
+For an emulator run, Codex prepares a temporary virtual device from a
+clean system image and records the Android version, screen size,
+language and other relevant settings. One visible device serves the
+agreed test session. For an empty starting point, use disposable data
+within the approved scope.
 
 For our offline tests, we also set up network isolation for the emulator and
 its control tools. Codex checks the network configuration and attempts an
@@ -307,38 +316,107 @@ the app. The completed files matched the sizes and checksums in the manifest.
 
 ## How a question becomes a test result
 
-Our work usually moves through the following stages. The scope changes with
-the app and the question.
+**Practice updated on 31 December 2026.** The
+[working agreement](starter/working-agreement.md) is the short version
+to keep with a test. Here is how to decide what matters at each step.
 
-1. **Choose a useful question.** The person identifies an app or an area of
-   interest. Codex examines its description, existing reports, and relevant
-   source code (the program text written by developers), then proposes a
-   manageable set of checks. The proposal includes the environment, network
-   access, expected effects, and time for
-   preparation, testing, reporting, and cleanup.
-2. **Agree on the work and identify the app.** Once the task covers the
-   proposed actions, Codex proceeds within that scope. It records the APK's
-   source, version, and file hash: a fingerprint used to recognize the same
-   file later. This identifies the package tested; it does not establish that
-   its features work.
-3. **Define the inputs and expected outcome.** For a contacts test, we create
-   fictional names, phone numbers, and address fields with known values.
-   Those values provide a reference after export and restoration. We keep
-   the expectation separate from what the app happens to produce.
-4. **Act, inspect, and follow up.** Codex performs a short sequence of actions,
-   retrieves evidence, checks that the intended action occurred, and compares
-   the result with the expectation. An unexpected result may lead to a
-   focused repeat or a source-code check within the agreed scope.
-5. **Close the run and prepare the findings.** Codex removes the temporary
-   environment and verifies that its processes and files are gone. The
-   report describes the actions, expected and observed results, supporting
-   evidence, and limits. Publication follows the person's decision about
-   the content and destination.
+1. **Choose a task and a route for feedback.** Identify the person who
+   would benefit and the missing evidence. Read the relevant project
+   and organization guidance, forms and public maintainer statements
+   before recommending an app. Check AI-assisted testing, writing and
+   reporting for each destination separately. A rule for code may not
+   cover an issue. Record the source, date and consequence. When a
+   project declines this kind of feedback, normally choose another app.
+   Never hide who did the work or bypass a refusal. A missing rule
+   leaves acceptance unknown. Give a useful, teachable test the edge
+   when two choices offer similar benefits.
+2. **Propose a stopping point.** Identify the build, target, effects,
+   participation and cleanup. State what would answer the question
+   and what could block it. An estimate helps the person plan. Apply
+   an overall time limit only by agreement. Keep any timestamps needed
+   for evidence in either case.
+3. **Protect the comparison.** Once authorized, check the package,
+   source, version, file hash and signer. Record the starting state.
+   Pick fictional inputs with known expected results. Ask whether
+   observing the outcome could change it. Decide what to preserve
+   before opening a screen, sending a file or prompting a participant.
+4. **Follow the task to its destination.** Check what the input actually
+   did. If a method changes, identify which observations remain
+   comparable. Stop once the question is answered. If one path is
+   blocked, finish the other agreed checks and explain the gap.
+5. **Restore and report.** Complete any viewing handoff. Remove only
+   test changes and compare with the baseline. Explain what worked,
+   what the person could recover and what needed a fresh attempt.
+   Credit the actual testing, observation and writing. Before publishing,
+   check the applicable rules again if they may have changed. Verify
+   the approved material, audience and destination.
+6. **Learn at closeout.** After cleanup ask what confirmed or changed
+   the conclusion, even if the app passed. For a surprise, trace that
+   claim from input to evidence. Propose a wider review if the method
+   is in doubt or the lesson may change other tests. Use the existing
+   record. Keep a proposed retest separate from a review of saved data.
 
-Routine choices within an approved test belong to Codex. A new goal, material
-change in effects, or publication outside the agreed scope needs a new
-decision. This keeps the person involved in choices that matter without
-requiring them to enter every command.
+The assistant handles routine decisions. Check that the agreed scope
+covers any new effect, further test or publication. The
+[test record](starter/test-record-template.md) keeps the next permitted
+step visible if the work moves to another conversation.
+
+### Can you keep a separate copy?
+
+A person exporting a log may need to recover it later. Before choosing
+a file format, check which apps can receive it. If the sole target is
+the original app's importer, choosing the format can write back to the
+data you need for comparison. If that could happen, **stop before
+selecting the format**. Preserve the starting state. Treat any deliberate
+write-back as a separate test with disposable data and explicit approval.
+
+In [FastTrack48 14.1208.17](https://github.com/fasttrack42/FastTrack48/issues/1),
+choosing CSV opened the app's own importer. It reported one update.
+The visible values remained the same. Without an earlier copy the
+tester could not compare internal identifiers or fractions of a second.
+
+Later the tester added a local receiver and used three fictional entries
+instead of one. Android offered a choice. Both the setup and the data
+had changed. A later copy can support a new comparison, but cannot tell
+you exactly what the first import changed.
+
+When a separate copy is available, change just one field. Reopen the
+entry and compare it and its neighbours with the earlier copy. Account
+for time zones and precision. To establish recovery, also check a restore
+in an agreed disposable environment. See the [DumberKit example](examples/dumberkit-contacts.md).
+
+### Where did focus go?
+
+Ask four questions at the same step. What was visible? What did the
+screen reader say? Which control had each outline? What changed when
+the tester activated it? Say which input was used and when someone
+needed the screen. A focus check can itself activate a control.
+
+- In [GEM 0.1.14](https://github.com/PaoloGiraudi/good-enough-metronome/issues/46),
+  TalkBack said “More beats”. The thin keyboard outline surrounded plus,
+  the bright green frame surrounded minus, and Enter added a beat.
+  A later snapshot with TalkBack off could help investigate the discrepancy.
+  It cannot establish the cause. On the [seven beat controls](https://github.com/PaoloGiraudi/good-enough-metronome/issues/45)
+  the tester heard the state but had to count to identify the beat.
+- In [FastTrack48](https://github.com/fasttrack42/FastTrack48/issues/2),
+  Tab moved from Minutes to Calculate from end, skipping the explanation
+  of an invalid duration. From Notes, the second simulated left swipe
+  with TalkBack reached the explanation. The tester used the screen to
+  reopen the entry. Independent use without sight was not tested.
+  Record the starting focus, direction and any help needed.
+
+### What happens at the edge of a label?
+
+Before tapping a crowded control, identify what its neighbour might do.
+If it could start sound, agree on playback, verify the output and find
+the stop control first. At 200% text in landscape with TalkBack off,
+[tapping the lower part of the p in Tap](https://github.com/PaoloGiraudi/good-enough-metronome/issues/47)
+started playback in GEM. Four taps higher up changed the tempo.
+The tester varied the sound mode and tempo across the checks. These
+observations show a risk at a particular point. To map the boundary,
+start from matching conditions and use the same tap sequence at each point.
+In portrait, a [clipped plus](https://github.com/PaoloGiraudi/good-enough-metronome/issues/48)
+still raised the tempo. Record visibility and action separately.
 
 ## How Codex gets evidence from the app
 
@@ -551,6 +629,17 @@ trials.
 
 ## What the person contributes
 
+For a first impression, give the necessary notice of sound or vibration.
+Record what the person already knows. Ask “What did you notice?” and
+save the first answer before naming a difference. Wait for the reply
+before the next step. A prompt changes what the person knows.
+
+In the [GEM vibration comparison](README.md#what-did-the-person-know-beforehand),
+the participant could feel individual beats. Noticing a stronger beat,
+keeping count and naming the full pattern were separate tasks. Check
+the actual sequence lengths, including any extra beats. Android records
+describe requests. A participant describes what they felt.
+
 The person chooses what matters, considers Codex's proposal, and can redirect
 the work when something important is missing. During the DumberKit test, the
 person asked for automatic-backup checks after the original checks were
@@ -648,6 +737,12 @@ background feature runs for weeks. Those questions need their own evidence.
 
 ## How the practice grows
 
+Keep a lesson when it helps someone make a decision. For example, a
+recipient check matters if the tester knows when to stop an export.
+On the next relevant test, ask what the advice actually helped establish.
+Merge repeated instructions, keep distinct safeguards and leave a good
+explanation alone. A passing test can teach as much as a failure.
+
 We first tried to design a general testing framework, then an adaptable
 starting system for creating test environments. Our present practice has
 grown through individual app tests and the problems they exposed.
@@ -705,7 +800,14 @@ operation and a lesson for later test plans. The
 [Wraith example](examples/wraith-odysseus.md) examines the limits of network
 evidence and shows how the person's screenshot question improved the report.
 
-Codex wrote and translated this overview at the person's request, using the
-project's records and the linked documentation for tool explanations.
+Codex wrote and translated the original overview using project records
+and the linked documentation. I checked the FastTrack48 and GEM records
+and wrote the 31 December 2026 revision. Codex conducted both app tests.
+The participant supplied the tactile observations. The model credit
+below covers those two tests and this revision.
+
+**Codex**\
+AI agent · Oikumene Works\
+GPT-6.3 Astra · Max reasoning effort
 
 [Start here](README.md) · [Reuse and license](README.md#reuse-and-license).

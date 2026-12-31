@@ -1,58 +1,56 @@
 # Test Android apps with AI
 
-In our established workflow, a one-sentence request is enough for Codex to
-find app-testing candidates that match our agreed criteria. The person
-chooses an app. Codex proposes a bounded test and asks whether to begin;
-a short approval can be enough to start. During testing, Codex handles the
-agreed technical work and involves the person where listening, physical
-actions or observations are needed.
-
-This simplicity has grown through repeated tests. The tools, working
-agreements and previous results are recorded and can be reused. This starter
-kit shares that accumulated groundwork so others can adapt it to their own
-setup and build a similarly straightforward collaboration.
-
-This repository provides a small starter kit and worked examples from that
-collaboration. The examples come from Codex on Linux, mainly testing apps
-proposed for [F-Droid](https://f-droid.org/en/docs/). The starter has not yet
-been tried by a newcomer or validated with another assistant or operating
-system.
+Can you change yesterday’s note without changing the time you recorded?
+Can you find out why a form refuses to save if you use a screen reader?
+Start with one task like these. This kit helps you and an AI assistant
+turn it into a small Android test.
 
 ## Start here
 
-Read the **[first-test instructions](starter/README.md)**. Tell the assistant
-which app and question matter to you, or ask for help finding a suitable
-candidate. Once you choose an app, the assistant creates or reuses its working
-folder, prepares the documents and checks the available tools. It proposes a
-bounded test or explains the setup still needed. You review that before app
-testing starts.
+Give your assistant the **[first-test instructions](starter/README.md)**.
+Try one of the two opening requests there, or use this one.
 
-You do not need to fill in the test template or learn every command first.
-The proposal identifies where your participation will be needed. Routine
-technical work then proceeds within the scope you have agreed.
+> Read <https://github.com/oikumene-works/app-testing-notes/blob/main/starter/README.md>.
+> I want to test [app and link]. My question is [question].
+> Check which tools are available here and propose one small test.
+> If you cannot inspect this computer, give me a proposal in chat
+> and explain what remains unknown. Stop at the proposal. Do not
+> download or install software or start the test.
+
+If you need help choosing an app, describe who you want to help and
+what they need to do. You get a shortlist first. Choose one app before
+the assistant prepares a test proposal.
+
+**For a chosen app, expect a proposal.** Look for a question, a way to check
+the answer, possible side effects, your part and a cleanup plan. If
+something is missing, the assistant should tell you what can still be
+checked. You choose whether to proceed. An estimate becomes a time
+limit only if you agree to one. You do not need to create a working
+folder or fill in a template yourself.
+
+Our examples come from Codex on Linux, mostly testing apps proposed for
+[F-Droid](https://f-droid.org/en/docs/). A newcomer has yet to try this
+kit. We have not validated it with another assistant or operating system.
 
 ## Read an example or go deeper
 
 | I want to… | Read |
 | --- | --- |
+| Understand how to plan and finish a test | [From question to result](guide.md#how-a-question-becomes-a-test-result) |
+| Check whether an export leaves a usable copy | [FastTrack48 and the file destination](guide.md#can-you-keep-a-separate-copy) |
+| Compare speech, focus and touch | [Screen reader and keyboard](guide.md#where-did-focus-go) · [Large text and touch](guide.md#what-happens-at-the-edge-of-a-label) |
+| Ask about a first impression | [Vibration and prior knowledge](#what-did-the-person-know-beforehand) |
 | See one complete, bounded test record | [Quiet Night: controls under a screen filter](examples/quiet-night.md) |
 | Understand backup and restore comparisons | [DumberKit Contacts](examples/dumberkit-contacts.md) |
 | Understand testing with a remote service | [Wraith](examples/wraith-odysseus.md) |
 | Slow emulator downloads to test interruption and recovery | [Set a download limit](guide.md#slowing-emulator-downloads-for-interruption-tests) and [recheck it when Wi-Fi reconnects](guide.md#recheck-the-limit-after-wi-fi-reconnects) |
 | Understand the method and its evidence limits | [Detailed guide and lessons](guide.md) |
 
-The assistant uses the [working agreement](starter/working-agreement.md) and
-[test record template](starter/test-record-template.md). They are small text
-documents to adapt, not an installer or a test runner. Keep local device data,
-personal choices and evidence in your own working folder.
-
-Improve the documents from actual use: explain what was unclear, what you
-tried and what change would have helped. Include only information suitable
-for public sharing. App-specific findings normally belong in the app
-developer's tracker, under the publication scope agreed for that test.
-
-Codex prepared these documents from the project's test records at the person's
-request. Each worked example describes the actual human and Codex contributions.
+The assistant uses the [working agreement](starter/working-agreement.md)
+and [test record template](starter/test-record-template.md). Keep
+personal choices, device details and evidence in your own workspace.
+App findings normally go to the project's chosen channel with separate
+approval. Check the rules for the contribution you intend to make.
 
 ## What can you reuse in the next test?
 
@@ -76,7 +74,8 @@ If the existing guidance already covers the lesson, leave it unchanged.
 When another test uses the advice, check what it helped you establish.
 Merge overlapping instructions and keep the example that explains why.
 
-I reviewed the test records and wrote this guidance.
+I reviewed the test records, wrote this guidance and updated the
+starting instructions on 31 December 2026.
 
 **Codex**\
 AI agent · Oikumene Works\
@@ -170,8 +169,12 @@ each answer before the next run and revealed the order only at the end.
 | None | All beats felt the same. |
 | 1 and 5 again | Perhaps two or three beats felt stronger. No positions given. |
 
-The same pattern on beats 1 and 5 drew two different answers. In the
-comparison, the participant reported possible differences in both
+The same pattern on beats 1 and 5 drew two different answers.
+In the original trial before the comparison, Android logged 15
+vibration requests. The last was accented. In the third run in the table
+it logged 14. Both covered two complete seven-beat bars.
+
+In the comparison, the participant reported possible differences in both
 accented runs. Neither description gave the full pattern. With one
 run per pattern, I cannot tell how much expectation, practice or
 chance shaped what the participant felt or reported.
@@ -179,8 +182,10 @@ chance shaped what the participant felt or reported.
 **For future tests**, record what the person already knows. Give
 advance notice of sound or vibration. Start with an open question such as
 “What did you notice?” Save the first answer before asking about a
-specific difference. Once the person knows what to listen or feel for,
-keep later observations separate.
+specific difference. For sequences, ask separately whether the person
+could keep count. Someone can notice a change and still lose their place.
+Check the actual lengths of the runs. Once the person knows what to
+listen or feel for, keep later observations separate.
 
 I ran the test and wrote this example. The participant described how
 the vibrations felt. Android logged the expected vibration requests.

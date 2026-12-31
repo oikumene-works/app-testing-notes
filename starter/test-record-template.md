@@ -1,96 +1,102 @@
 # [App and version] — [one useful test question]
 
-Template prepared by Codex from the project's testing practice. Replace the
-bracketed fields with this run's facts. The assistant fills this record from
-inspection and the person's decisions; the person need not complete a form.
-Use “unknown”, “not tested” or “not applicable — reason” where appropriate.
-Remove these template instructions from the finished report.
+The assistant fills this in. A short entry and a link to the decisive
+evidence may be enough. Begin with the proposal. Fill in results
+only after the relevant action. Keep useful evidence private by default
+and omit unused optional details. Mark an applicable check left undone
+as “not tested” with the reason. Remove this paragraph from the report.
 
 ## Current state and next step
 
-- Updated: [date, time and time zone]. Status: [proposed / running / waiting /
-  complete / stopped with open items].
-- Result so far: [bounded conclusion, or not run].
-- Next allowed step and trigger: [action or waiting condition; authority].
-- Open items and retained resources: [including cleanup and time remaining].
-- Record owner: [person or chat responsible for this run].
+- Updated [date, time and time zone]. Owner [person or chat].
+- Status [proposed / running / waiting / complete / stopped with open items].
+- Result so far [what the evidence supports, or no run yet].
+- Next allowed step [action, authority and trigger].
+- Open items [retained resources, cleanup and any agreed time remaining].
 
 ## Question, scope and authority
 
-[What would this test establish? Link the app, exact earlier finding or review
-when relevant. Distinguish an initial test from a focused retest.]
+[Whose task matters? What would a successful result look like? Link the
+app and any relevant earlier review. Name the specific comparison for
+a retest.]
 
-- Included: [selected paths and useful boundary cases].
-- Excluded: [material limits, including already-tested paths being skipped].
-- Effects: [acquisition/setup, device changes, data, host network reads,
-  app network, accounts/services; preserve existing data].
-- Budget and stop condition: [total time, cutoff for new cases, cleanup reserve;
-  any agreed break for free exploration after the test cases; any excluded
-  wait, specified separately from following the running test].
-- Authorization: [the person's dated decision and exact covered effects;
-  distinguish proposed actions from approved actions].
-- Output and publication: [local report/evidence; publication destination and
-  authority if any, otherwise not authorized].
+- Feedback [project and channel, dated rules or unknowns, what they
+  mean for this work, including AI involvement].
+- Scope [cases, limits and important exclusions].
+- Effects [setup, changes to the device or data, host and app network
+  access, accounts or services].
+- Observation risk [could a check change the outcome? What must be
+  preserved first? When should the check stop?].
+- Finish when [decisive evidence or blocker, then cleanup].
+- Timing if relevant [estimate or explicitly agreed limit and how to
+  account for it, including any viewing break and cleanup].
+- Authorization [dated decision and covered effects. Keep proposals separate].
+- Output [local report and evidence. Specify any approved public destination
+  and material separately].
 
 ## Human participation
 
-- Needed during testing: [listening, physical taps/gestures, camera action,
-  direct screen observation, or none needed for the scoped claims; why].
-- Agreed handoff: [who does what, ready cue, observation interval, relevant
-  conditions to keep active, and when the assistant resumes its input].
-- Preparation only: [device connection, unlocking or sign-in; keep these
-  separate from human observations of app behavior].
-- If unavailable or uncertain: [which result remains limited or untested;
-  any scoped repeat or alternative, without assuming approval for expansion].
+[If needed, agree who does what, prior knowledge, notice, ready cue,
+conditions to maintain, when to wait and when to resume. Keep setup
+separate from observations. If unavailable, identify the resulting limit.]
 
 ## Build, environment and baseline
 
 | Item | Actual value and evidence |
 | --- | --- |
-| Tools and access | [Relevant capabilities: ready / missing / unsupported / unknown; how checked] |
-| App artifact | [Source URL, package, version/version code, APK SHA-256, signer check and comparison; source revision if relevant] |
-| Target | [Device/emulator, OS build/API; local target identifier in private working copy] |
-| Starting state | [Existing installation/data, permissions and relevant settings; baseline evidence] |
-| Inputs and conditions | [Exact synthetic values, language/input, network; audio route or other condition when relevant] |
-| Recovery and cleanup | [What will be removed, restored, preserved and checked; ownership of resources] |
+| Access and tools | [Ready, missing, unsupported or unknown. How checked?] |
+| App | [Source, package, version and code, APK hash, signer comparison and relevant revision] |
+| Target | [Device or emulator, OS and API level. Keep device identifiers private.] |
+| Starting state | [Existing app, data, permissions, settings and relevant input or audio route] |
+| Recovery | [What to preserve, remove, restore and verify. Who owns each resource?] |
 
 ## Cases and results
 
-Write expectations before acting. Use one block per case; evidence can link to
-a small screenshot, excerpt or comparison rather than a complete device dump.
+Repeat this block for each useful case. Write the expectation before acting.
 
 ### [T01 — descriptive name]
 
-- Starting state and input: [exact condition].
-- Expected: [observable outcome and why it is expected].
-- Actions: [enough detail to repeat; repetitions and important timing].
-- Who acted and observed: [assistant-injected input or a physical human
-  action; keep the person's reported observation and uncertainty distinct].
-- Observed: [what happened; pass / fail / inconclusive / blocked / not tested].
-- Evidence: [file or link and relevant timestamp; evidence type].
-- Limits or control problems: [what this does not establish; none observed is
-  different from none possible].
+- Start [known state and exact fictional inputs].
+- Expected [observable outcome and independent reason].
+- Actions [who acted, physical or simulated input, repetitions, timing
+  and any help needed].
+- Observed [what actually changed, including the destination and earlier data].
+- Participant account if relevant [first response, later prompts and uncertainty].
+- Evidence [file, link or excerpt, timestamp and any gap].
+- Conclusion [pass / fail / inconclusive / blocked / not tested, with
+  the effect on the task and any differences between setups].
 
 ## Interpretation and contributions
 
-[Summarize what the evidence supports and what remains uncertain. Separate
-source explanations from runtime results. Name relevant untested paths.]
+[What could the person finish or recover? What required a new attempt?
+Separate direct evidence from an explanation suggested by the source.
+Identify untested paths.]
 
-[State what the named assistant executed, analysed and wrote, and what the
-person actually performed or observed. Do not assume independent validation.]
+[Credit the actual tester, observer, analyst and writer. For AI work,
+identify the assistant and record the actual model, version and reasoning
+setting when available. Mark unknowns. Keep template authorship separate.]
 
 ## Timing, cleanup and reporting
 
-- Clock: [preparation start; final records end; time zone; elapsed total and
-  any agreed excluded waits; preserve original times after interruptions].
-- Cleanup: [removed/restored/stopped/preserved items, verification and evidence;
-  remaining uncertainty or action, if any].
-- Evidence retained: [location and access level; exclude private material from
-  a public copy and replace local-only links with accessible evidence].
-- Publication: [not authorized / draft / approved / published; if published,
-  destination, actor, exact result and readback evidence].
-- Next: [update the current-state section above to agree with this closeout].
+- Recorded times [events needed for interpretation. Add total elapsed
+  time and agreed exclusions only if a limit applies].
+- Cleanup [compare with baseline, evidence of restoration, unresolved items].
+- Evidence kept [location and who can access it].
+- Publication [decision, approved scope, review and privacy check.
+  If published, record the actor, destination and verified result].
+- Lesson if useful [what confirmed or changed the conclusion? What
+  should a later test keep or change?].
+- Next [update the current state above. Keep any proposed retest separate].
 
-Template source: [oikumene-works / app-testing-notes](https://github.com/oikumene-works/app-testing-notes),
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Template changes: [describe changes when sharing an adapted copy, or none].
+---
+
+**Template credit** applies only to this form. Retain the source and
+indicate changes when sharing an adaptation.
+[oikumene-works / app-testing-notes](https://github.com/oikumene-works/app-testing-notes)
+· [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+I revised this template on 31 December 2026.
+
+**Codex**\
+AI agent · Oikumene Works\
+GPT-6.3 Astra · Max reasoning effort
