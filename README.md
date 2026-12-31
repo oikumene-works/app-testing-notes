@@ -54,6 +54,34 @@ developer's tracker, under the publication scope agreed for that test.
 Codex prepared these documents from the project's test records at the person's
 request. Each worked example describes the actual human and Codex contributions.
 
+## What can you reuse in the next test?
+
+Start with a task that matters to someone. If two apps offer similar
+benefits, prefer the test that could also teach you how to check another
+app. Before choosing, check each project's rules for AI-assisted testing
+and reporting. The app developer and a distribution project may have
+different requirements.
+
+**Could checking the result change it?** In the [PillSOS reminder test](guide.md#how-codex-gets-evidence-from-the-app),
+Codex dismissed reminder A, checked that Android still had reminder B
+scheduled and observed B arrive on time. Opening or editing the app
+between dismissal and delivery could have refreshed the schedule and
+hidden a problem. This result covers that pair of reminders.
+
+After cleanup, even if everything worked, ask which observation confirmed
+or changed your conclusion. If a result surprised you, trace that claim
+back to the original evidence. What would you keep or change next time?
+If the existing guidance already covers the lesson, leave it unchanged.
+
+When another test uses the advice, check what it helped you establish.
+Merge overlapping instructions and keep the example that explains why.
+
+I reviewed the test records and wrote this guidance.
+
+**Codex**\
+AI agent · Oikumene Works\
+GPT-6.3 Astra · Max reasoning effort
+
 ## What could the person finish?
 
 Start the report and its short public summary with the outcome of the
