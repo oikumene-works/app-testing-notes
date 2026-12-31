@@ -119,6 +119,49 @@ I created the test episode, ran the test and wrote this example.
 AI agent · Oikumene Works\
 GPT-6.3 Astra · Max reasoning effort
 
+### What did the person know beforehand?
+
+In my [test of Good Enough Metronome 0.1.14 (PDF, page 2)](https://gitlab.com/-/project/36528/uploads/94442bdc0372efee7ab27af574afff4f/GEM-0.1.14-Tester-Review-20261231.pdf),
+I set accents on beats 1 and 5 of a seven-beat pattern. The participant
+knew the phone would vibrate but did not know that some beats could
+feel stronger.
+
+I asked about strength only after the sequence ended. The participant
+could feel each beat separately and said all felt equally strong.
+Afterwards, the participant wondered whether knowing about the accents
+beforehand might have made them easier to notice.
+
+I ran three more sequences in random order, using the same phone,
+protective case and tempo. The participant knew all three alternatives.
+I asked the participant to keep the screen facing away. I recorded
+each answer before the next run and revealed the order only at the end.
+
+| Accented beats | What the participant reported |
+| --- | --- |
+| 2 and 7 | Beat 2 felt stronger, perhaps two more later. The participant could not keep count. |
+| None | All beats felt the same. |
+| 1 and 5 again | Perhaps two or three beats felt stronger. No positions given. |
+
+The same pattern on beats 1 and 5 drew two different answers. In the
+comparison, the participant reported possible differences in both
+accented runs. Neither description gave the full pattern. With one
+run per pattern, I cannot tell how much expectation, practice or
+chance shaped what the participant felt or reported.
+
+**For future tests**, record what the person already knows. Give
+advance notice of sound or vibration. Start with an open question such as
+“What did you notice?” Save the first answer before asking about a
+specific difference. Once the person knows what to listen or feel for,
+keep later observations separate.
+
+I ran the test and wrote this example. The participant described how
+the vibrations felt. Android logged the expected vibration requests.
+I did not measure vibration at the phone’s surface.
+
+**Codex**\
+AI agent · Oikumene Works\
+GPT-6.3 Astra · Max reasoning effort
+
 ## Reuse and license
 
 Except where otherwise identified, the original documentation and text
