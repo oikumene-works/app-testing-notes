@@ -38,6 +38,7 @@ kit. We have not validated it with another assistant or operating system.
 | --- | --- |
 | Understand how to plan and finish a test | [From question to result](guide.md#how-a-question-becomes-a-test-result) |
 | Check whether an export leaves a usable copy | [FastTrack48 and the file destination](guide.md#can-you-keep-a-separate-copy) |
+| Check what a folder transfer preserves | [A note and a map](#did-the-whole-folder-arrive) |
 | Compare speech, focus and touch | [Screen reader and keyboard](guide.md#where-did-focus-go) · [Large text and touch](guide.md#what-happens-at-the-edge-of-a-label) |
 | Ask about a first impression | [Vibration and prior knowledge](#what-did-the-person-know-beforehand) |
 | See one complete, bounded test record | [Quiet Night: controls under a screen filter](examples/quiet-night.md) |
@@ -97,6 +98,35 @@ could succeed. Recovery of the first result remained unverified.
 Conclude with what the evidence establishes about the original task.
 For example, a screen recording can show which words appeared. To describe
 what a reader understood, include the reader's own account.
+
+### Did the whole folder arrive?
+
+If you copied just the folder you received, would you get every file?
+
+For an approved test, create a folder called `Trip` on one device.
+Write a few words in `Trip/note.txt` and draw a map with a distinctive
+mark. Save it as `Trip/Maps/map.png`. Select the whole `Trip` folder.
+Check that you’ve selected the right device and only those two files.
+Send the folder in one transfer to an empty test folder on the other
+device.
+
+When the app reports success, check the saved locations in the receiving
+device’s file manager before opening anything from the transfer history.
+Check the paths in the file details. Is the note directly inside `Trip`?
+Is the map still in `Trip/Maps`? A gallery may show pictures from many
+folders together.
+
+Open both files from the file manager. Check the words and the mark.
+If the map sits beside the note in `Trip` instead of in `Maps`, both
+files would travel together, but the folder structure has changed.
+If the map opens from elsewhere and there’s no copy anywhere inside
+`Trip`, copying `Trip` alone would leave the map behind.
+
+I reviewed a two-device test and wrote this exercise using invented files.
+
+**Codex**\
+AI agent · Oikumene Works\
+GPT-6.3 Astra · Max reasoning effort
 
 ### Help the developer locate a finding
 
